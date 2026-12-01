@@ -28,13 +28,12 @@ function qrImage(url) {
 function showTicket(ticket) {
   ticketPanel.hidden = true;
   if (!ticket) return;
-  const label = "DEMONSTRATION - Bertille et Beranger - 12.12.2026 - Aucun droit d entree";
+  const label = "DEMONSTRATION - Bertille et Berenger - 12.12.2026 - Aucun droit d entree";
   const image = qrImage(label);
   document.querySelector("#ticket-qr").src = image;
   document.querySelector("#download-qr").href = image;
   const adults = ticket.adults + (ticket.adults > 1 ? " adultes" : " adulte");
-  const children = ticket.children + (ticket.children > 1 ? " enfants" : " enfant");
-  document.querySelector("#ticket-person").textContent = ticket.name + " · " + adults + " · " + children;
+  document.querySelector("#ticket-person").textContent = ticket.name + " · " + adults;
   ticketPanel.hidden = false;
 }
 
@@ -70,8 +69,7 @@ form.addEventListener("submit", event => {
   const present = form.elements.presence.value === "oui";
   statusText.textContent = present ? "Votre exemple de billet est prêt." : "Réponse de démonstration affichée.";
   showTicket(present ? {
-    name:form.elements.nom.value.trim(), adults:Number(form.elements.adultes.value),
-    children:Number(form.elements.enfants.value)
+    name:form.elements.nom.value.trim(), adults:Number(form.elements.adultes.value)
   } : null);
 });
 guestbook.addEventListener("submit", event => {
